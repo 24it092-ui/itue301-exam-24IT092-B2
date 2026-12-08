@@ -13,7 +13,7 @@ export default function NavBar() {
   return (
     <nav className="navbar">
       <Link to="/" className="navbar-brand">
-        SwiftParcel
+        <span>📦</span> SwiftParcel
       </Link>
       <div className="navbar-links">
         {!token && <Link to="/">Login</Link>}

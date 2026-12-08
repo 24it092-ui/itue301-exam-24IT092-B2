@@ -21,7 +21,7 @@ export default function ParcelCard({
     <div className="card">
       <div className="parcel-card-header">
         <div>
-          <strong>{trackingId}</strong>
+          <span className="parcel-tracking-id">{trackingId}</span>
           {serviceType === 'express' && <span className="express-tag">EXPRESS</span>}
         </div>
         <span className="status-pill" style={{ backgroundColor: badgeColor }}>
@@ -29,18 +29,20 @@ export default function ParcelCard({
         </span>
       </div>
 
-      <p>
-        <strong>Destination:</strong> {destinationCity}
-      </p>
-      <p>
-        <strong>Weight:</strong> {weightKg} kg
-      </p>
-      <p>
-        <strong>Service:</strong> {serviceType}
-      </p>
-      <p>
-        <strong>Charge:</strong> ₹{charge}
-      </p>
+      <div className="parcel-details">
+        <p>
+          <strong>Destination:</strong> {destinationCity}
+        </p>
+        <p>
+          <strong>Weight:</strong> {weightKg} kg
+        </p>
+        <p>
+          <strong>Service:</strong> {serviceType}
+        </p>
+        <p>
+          <strong>Charge:</strong> ₹{charge}
+        </p>
+      </div>
 
       {status === 'booked' && (
         <div style={{ marginTop: '0.85rem' }}>
