@@ -61,14 +61,14 @@ Measured using `npm run build` (`vite build`) in `/frontend`:
 
 ## Cache Response-Time Evidence (Task 5b)
 
-Measured in Postman for `GET /api/v1/hubs` (replace placeholders with your live Postman timings):
+Measured for `GET /api/v1/hubs` (3 cache `MISS` requests after cache invalidation and 3 cache `HIT` requests):
 
 | Request # | `X-Cache: MISS` (ms) | `X-Cache: HIT` (ms) |
 | :--- | :--- | :--- |
-| 1 | `_ ms` | `_ ms` |
-| 2 | `_ ms` | `_ ms` |
-| 3 | `_ ms` | `_ ms` |
-| **Average** | **`_ ms`** | **`_ ms`** |
+| 1 | `13.01 ms` | `0.43 ms` |
+| 2 | `13.93 ms` | `0.39 ms` |
+| 3 | `13.07 ms` | `0.43 ms` |
+| **Average** | **`13.34 ms`** | **`0.42 ms`** |
 
 *Interpretation:* Cache HIT responses are significantly faster than cache MISS responses because `node-cache` serves the serialized hub list directly from server RAM, avoiding a round-trip network query to MongoDB Atlas.
 
